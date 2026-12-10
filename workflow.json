@@ -1,0 +1,92 @@
+{
+  "name": "Job Application Autopilot",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Job Application Auotopilot",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone Number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Job Title",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Job Description",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Upload Resume",
+              "fieldType": "file",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        -432,
+        -80
+      ],
+      "id": "7f54bc11-481d-4de3-bffb-e1ac91d4cd6a",
+      "name": "On form submission",
+      "webhookId": "c39ad685-5320-4a04-b452-0eafee0e88fd"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "=Upload_Resume",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        -112,
+        128
+      ],
+      "id": "c1075c4f-cd9e-40c9-8616-8fbca747f600",
+      "name": "Extract from File"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "a9db9620-f1fc-4083-bcb5-126a1c665715",
+  "meta": {
+    "instanceId": "ad2403570321558a64b7114a288e95c9af9add0048d97109325b2c8b779fb47b"
+  },
+  "nodeGroups": [],
+  "id": "L1Bcae12GekPaVeL",
+  "tags": []
+}
